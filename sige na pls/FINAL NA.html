@@ -1,0 +1,299 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalil Bryan Manga - Web Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --color-black: #111;
+            --color-white: #f8f8f8;
+            --color-gray-dark: #333;
+            --color-gray-light: #bbb;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-black);
+            color: var(--color-white);
+            overflow: hidden; 
+        }
+
+        .content-area::-webkit-scrollbar { width: 8px; }
+        .content-area::-webkit-scrollbar-track { background: var(--color-black); }
+        .content-area::-webkit-scrollbar-thumb { background: var(--color-gray-dark); border-radius: 4px; }
+
+        .page-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            padding: 2rem;
+            max-height: calc(100vh - 200px);
+            overflow-y: auto;
+            border-top: 1px solid var(--color-gray-dark);
+        }
+
+        .page-content.active { display: block; opacity: 1; }
+
+        .content-image {
+            width: 100%; height: 200px; object-fit: cover; border-radius: 0.5rem;
+            transition: transform 0.3s ease-in-out; border: 2px solid var(--color-gray-dark); cursor: pointer;
+        }
+        .content-image:hover { transform: scale(1.05); box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2); }
+
+        .btn-nav {
+            background-color: var(--color-gray-dark); color: var(--color-white);
+            transition: all 0.2s; border: 1px solid var(--color-gray-dark); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        .btn-nav:hover { background-color: var(--color-gray-light); color: var(--color-black); border-color: var(--color-white); }
+        .btn-nav.active-btn { background-color: var(--color-white); color: var(--color-black); border-color: var(--color-white); transform: scale(1.05); }
+
+        .media-embed { max-width: 100%; height: 400px; margin: 1rem 0; border-radius: 0.5rem; } 
+
+        /* --- RESPONSIVE SLIDES CONTAINER --- */
+        .slide-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+        }
+        .slide-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Custom styles for video thumbnails */
+        .video-thumbnail-container {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .video-thumbnail-container:hover {
+            transform: scale(1.03);
+        }
+        .video-thumbnail-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0.5rem;
+        }
+        .play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 3rem;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+            pointer-events: none;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.9);
+        }
+        .video-thumbnail-container:hover .play-overlay {
+            opacity: 1;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.right-0{right:0px}.top-0{top:0px}.z-50{z-index:50}.m-4{margin:1rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mb-2{margin-bottom:0.5rem}.mt-2{margin-top:0.5rem}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-32{height:8rem}.h-40{height:10rem}.h-full{height:100%}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-full{width:100%}.max-w-5xl{max-width:64rem}.max-w-4xl{max-width:56rem}.max-w-full{max-width:100%}.cursor-pointer{cursor:pointer}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-start{justify-content:flex-start}.justify-center{justify-content:center}.gap-4{gap:1rem}.gap-8{gap:2rem}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-lg{border-radius:0.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-gray-600{--tw-border-opacity:1;border-color:rgb(75 85 99 / var(--tw-border-opacity, 1))}.border-gray-700{--tw-border-opacity:1;border-color:rgb(55 65 81 / var(--tw-border-opacity, 1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-opacity-95{--tw-bg-opacity:0.95}.object-cover{object-fit:cover}.p-4{padding:1rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-2{padding-bottom:0.5rem}.text-center{text-align:center}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-semibold{font-weight:600}.font-medium{font-weight:500}.tracking-wider{letter-spacing:0.05em}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:text-gray-400:hover{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 768px){.md\:w-4\/5{width:80%}}@media (min-width: 1024px){.lg\:h-40{height:10rem}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}}</style><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.right-0{right:0px}.top-0{top:0px}.z-50{z-index:50}.m-4{margin:1rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mb-2{margin-bottom:0.5rem}.mt-2{margin-top:0.5rem}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-32{height:8rem}.h-40{height:10rem}.h-full{height:100%}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-full{width:100%}.max-w-5xl{max-width:64rem}.max-w-4xl{max-width:56rem}.max-w-full{max-width:100%}.cursor-pointer{cursor:pointer}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-start{justify-content:flex-start}.justify-center{justify-content:center}.gap-4{gap:1rem}.gap-8{gap:2rem}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-lg{border-radius:0.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-gray-600{--tw-border-opacity:1;border-color:rgb(75 85 99 / var(--tw-border-opacity, 1))}.border-gray-700{--tw-border-opacity:1;border-color:rgb(55 65 81 / var(--tw-border-opacity, 1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-opacity-95{--tw-bg-opacity:0.95}.object-cover{object-fit:cover}.p-4{padding:1rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-2{padding-bottom:0.5rem}.text-center{text-align:center}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-5xl{font-size:3rem;line-height:1}.text-sm{font-size:0.875rem;line-height:1.25rem}.font-bold{font-weight:700}.font-semibold{font-weight:600}.font-medium{font-weight:500}.tracking-wider{letter-spacing:0.05em}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:text-gray-400:hover{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 768px){.md\:w-4\/5{width:80%}}@media (min-width: 1024px){.lg\:h-40{height:10rem}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}}</style></head>
+<body class="min-h-screen flex flex-col items-center justify-start py-8">
+
+    <header class="w-full max-w-5xl px-4 mb-8">
+        <h1 class="text-4xl font-bold text-center mb-4 pb-2 border-b border-gray-600 tracking-wider">
+            My Web Pages
+        </h1>
+        <div id="nav-buttons" class="flex flex-wrap justify-center gap-4">
+            <button class="btn-nav px-6 py-2 rounded-full font-semibold active-btn" data-target="autobiography" onclick="showContent('autobiography', this)">My Autobiography</button>
+            <button class="btn-nav px-6 py-2 rounded-full font-semibold" data-target="song" onclick="showContent('song', this)">Song</button>
+            <button class="btn-nav px-6 py-2 rounded-full font-semibold" data-target="gallery" onclick="showContent('gallery', this)">My Gallery</button>
+            <button class="btn-nav px-6 py-2 rounded-full font-semibold" data-target="video" onclick="showContent('video', this)">My Video</button>
+        </div>
+    </header>
+
+    <main id="content-display" class="w-full max-w-5xl px-4 content-area">
+
+        <!-- 1. Autobiography Section -->
+        <section id="autobiography" class="page-content active">
+            <h2 class="text-3xl font-bold mb-4 border-b border-gray-700 pb-2">My Autobiography</h2>
+            
+            <p class="text-center text-gray-400 mb-6">
+                Here is my journey, presented through slides.
+            </p>
+
+            <!-- Google Slides Responsive Container -->
+            <div class="slide-container rounded-xl shadow-lg border border-gray-700">
+               <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vR-kEqnMr0jtIgG_Oo-_xvoVuaQT8Go8XclrLSmRVN2OcRNYJyDQXtW8ZN2SHSi9Q/pubembed?start=false&loop=false&delayms=3000" frameborder="0" width="476" height="296" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
+            </div>
+        </section>
+
+        <!-- 2. Song Section -->
+        <section id="song" class="page-content">
+            <h2 class="text-3xl font-bold mb-4 border-b border-gray-700 pb-2">Rosie Playlist</h2>
+            <div class="flex flex-col items-center space-y-8">
+                
+                <div class="w-full md:w-4/5">
+                    <h3 class="text-xl font-semibold mb-2 text-center">Number one girl</h3>
+                    <!-- Spotify Embed: Number one girl (Track ID: 1lcBt7LoEikqYmhUoa2cez) -->
+                    <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1lcBt7LoEikqYmhUoa2cez?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+
+                <div class="w-full md:w-4/5">
+                    <h3 class="text-xl font-semibold mb-2 text-center">Toxic til the end</h3>
+                    <!-- Spotify Embed: Toxic til the end (Track ID: 1z5ebC9238uGoBgzYyvGpQ) -->
+                    <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1z5ebC9238uGoBgzYyvGpQ?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+
+                <div class="w-full md:w-4/5">
+                    <h3 class="text-xl font-semibold mb-2 text-center">Stay a little longer</h3>
+                    <!-- Spotify Embed: Stay a little longer (Track ID: 5OdI6v2L7Aez4cclpbojiZ) -->
+                    <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/5OdI6v2L7Aez4cclpbojiZ?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+		<div class="w-full md:w-4/5">
+                    <h3 class="text-xl font-semibold mb-2 text-center">Drinks or coffee</h3>
+                    <!-- Spotify Embed: Drinks or coffee (Track ID: 3fpWkbEZMP1BgOOfymwoaS) -->
+                    <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3fpWkbEZMP1BgOOfymwoaS?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Gallery Section (FULLY POPULATED WITH UPLOADED IMAGES) -->
+        <section id="gallery" class="page-content">
+            <h2 class="text-3xl font-bold mb-6 border-b border-gray-700 pb-2">My Gallery Compilations</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                
+                <!-- Row 1: Images from the uploaded file list -->
+                <img src="C:\Users\DICT\Documents\KALIL POGI FILES\FINAL ICT/gallery_1.jpg" alt="gallery_1" class="content-image h-32 lg:h-40 zoomable" onclick="openModal(this)">
+                <img src="C:\Users\DICT\Documents\KALIL POGI FILES\FINAL ICT/gallery_3.jpg" alt="gallery_3" class="content-image h-32 lg:h-40 zoomable" onclick="openModal(this)">
+                <img src="C:\Users\DICT\Documents\KALIL POGI FILES\FINAL ICT/gallery_2.jpg" alt="gallery_2" class="content-image h-32 lg:h-40 zoomable" onclick="openModal(this)">
+                <img src="C:\Users\DICT\Documents\KALIL POGI FILES\FINAL ICT/gallery_4.jpg" alt="gallery_4" class="content-image h-32 lg:h-40 zoomable" onclick="openModal(this)">
+                <img src="C:\Users\DICT\Documents\KALIL POGI FILES\FINAL ICT/gallery_5.jpg" alt="gallery_5" class="content-image h-32 lg:h-40 zoomable" onclick="openModal(this)">
+                
+                <!-- Row 2: Remaining uploaded images -->
+                <img src="C:\Users\DICT\Documents\KALIL POGI FILES\FINAL ICT/gallery_8.png" alt="gallery_8" class="content-image h-32 lg:h-40 zoomable" onclick="openModal(this)">
+                <img src="C:\Users\DICT\Documents\KALIL POGI FILES\FINAL ICT/gallery_7.webp" alt="gallery_7.webp" class="content-image h-32 lg:h-40 zoomable" onclick="openModal(this)">
+                <img src="C:\Users\DICT\Documents\KALIL POGI FILES\FINAL ICT/blink.jpg" alt="blink" class="content-image h-32 lg:h-40 zoomable" onclick="openModal(this)">
+                <img src="C:\Users\DICT\Documents\KALIL POGI FILES\FINAL ICT/jisooya.webp" alt="jisooya.webp" class="content-image h-32 lg:h-40 zoomable" onclick="openModal(this)">
+                <img src="C:\Users\DICT\Documents\KALIL POGI FILES\FINAL ICT/jennie.webp" alt="jennie.webp" class="content-image h-32 lg:h-40 zoomable" onclick="openModal(this)">
+
+            </div>
+        </section>
+
+        <!-- 4. Video Section -->
+        <section id="video" class="page-content">
+            <h2 class="text-3xl font-bold mb-6 border-b border-gray-700 pb-2">Favorite Video Content</h2>
+            <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                
+                <!-- Video 1: ROSÉ - 3am -->
+                
+
+                <div class="flex flex-col">
+                    <a href="https://www.youtube.com/watch?v=zrU3vvTuhRo&list=RDzrU3vvTuhRo&start_radio=1" target="_blank" class="video-thumbnail-container h-40">
+                        <img src="C:\Users\DICT\Documents\FOR ICT KONG MAHAL/rosie.avif" alt="rosie.avif" class="w-full h-full object-cover rounded-lg" onerror="this.onerror=null;this.src='https://placehold.co/480x360/1f2937/FFFFFF?text=Video+1+Thumbnail'">
+                        <i class="fa-solid fa-play play-overlay"></i>
+                    </a>
+                    <p class="text-center text-sm text-gray-400 mt-2 font-medium">ROSÉ - 3am</p>
+                </div><!-- Video 2: BLACKPINK - ‘뛰어(JUMP)’ M/V -->
+                <div class="flex flex-col">
+                    <a href="https://www.youtube.com/watch?v=CgCVZdcKcqY&list=RDCgCVZdcKcqY&start_radio=1 target="_blank" class="video-thumbnail-container h-40">
+                        <img src="C:\Users\DICT\Documents\FOR ICT KONG MAHAL/BP.avif" alt="BP.avif" class="w-full h-full object-cover rounded-lg" onerror="this.onerror=null;this.src='https://placehold.co/480x360/1f2937/FFFFFF?text=Video+2+Thumbnail'">
+                        <i class="fa-solid fa-play play-overlay"></i>
+                    </a>
+                    <p class="text-center text-sm text-gray-400 mt-2 font-medium">BLACKPINK - ‘뛰어(JUMP)’ M/V</p>
+                </div>
+
+                <!-- Video 3: JENNIE - like JENNIE (Official Video) -->
+                <div class="flex flex-col">
+                    <a href="https://www.youtube.com/watch?v=JSFG-IE8n_c&list=RDJSFG-IE8n_c&start_radio=1" target="_blank" class="video-thumbnail-container h-40">
+                        <img src="C:\Users\DICT\Documents\FOR ICT KONG MAHAL/jennie.avif" alt="jennie.avif" class="w-full h-full object-cover rounded-lg" onerror="this.onerror=null;this.src='https://placehold.co/480x360/1f2937/FFFFFF?text=Video+3+Thumbnail'">
+                        <i class="fa-solid fa-play play-overlay"></i>
+                    </a>
+                    <p class="text-center text-sm text-gray-400 mt-2 font-medium">JENNIE - like JENNIE (Official Video)</p>
+                </div>
+		<!-- Video 4: LISA - NEW WOMAN feat. Rosalía -->
+                <div class="flex flex-col">
+                    <a href="https://www.youtube.com/watch?v=UxXY_hR_wzo&list=RDUxXY_hR_wzo&start_radio=1" target="_blank" class="video-thumbnail-container h-40">
+                        <img src="C:\Users\DICT\Documents\FOR ICT KONG MAHAL/new.avif" alt="new.avif" class="w-full h-full object-cover rounded-lg" onerror="this.onerror=null;this.src='https://placehold.co/480x360/1f2937/FFFFFF?text=Video+3+Thumbnail'">
+                        <i class="fa-solid fa-play play-overlay"></i>
+                    </a>
+                    <p class="text-center text-sm text-gray-400 mt-2 font-medium">LISA - NEW WOMAN feat. Rosalía</p>
+                </div>
+		<!-- Video 5: LISA - WHEN I'M WITH YOU feat. Tyla -->
+                <div class="flex flex-col">
+                    <a href="https://www.youtube.com/watch?v=wM--5vGraQQ&list=RDwM--5vGraQQ&start_radio=1" target="_blank" class="video-thumbnail-container h-40">
+                        <img src="C:\Users\DICT\Documents\FOR ICT KONG MAHAL/when.avif" alt="when.avif" class="w-full h-full object-cover rounded-lg" onerror="this.onerror=null;this.src='https://placehold.co/480x360/1f2937/FFFFFF?text=Video+3+Thumbnail'">
+                        <i class="fa-solid fa-play play-overlay"></i>
+                    </a>
+                    <p class="text-center text-sm text-gray-400 mt-2 font-medium">LISA - WHEN I'M WITH YOU feat. Tyla</p>
+                </div>
+		<!-- Video 6: JISOO X ZAYN - EYES CLOSED -->
+                <div class="flex flex-col">
+                    <a href="https://www.youtube.com/watch?v=EN1tMeXQii0&list=RDEN1tMeXQii0&start_radio=1" target="_blank" class="video-thumbnail-container h-40">
+                        <img src="C:\Users\DICT\Documents\FOR ICT KONG MAHAL/jisoo.avif" alt="jisoo.avif" class="w-full h-full object-cover rounded-lg" onerror="this.onerror=null;this.src='https://placehold.co/480x360/1f2937/FFFFFF?text=Video+3+Thumbnail'">
+                        <i class="fa-solid fa-play play-overlay"></i>
+                    </a>
+                    <p class="text-center text-sm text-gray-400 mt-2 font-medium">JISOO X ZAYN - EYES CLOSED</p>
+                </div>
+		
+
+            </div>
+        </section>
+
+    </main>
+    
+    <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-95 z-50 flex items-center justify-center p-4 hidden" onclick="closeModal()">
+        <div class="relative w-full max-w-4xl" onclick="event.stopPropagation()">
+            <span class="absolute top-0 right-0 m-4 text-white text-5xl font-bold cursor-pointer transition hover:text-gray-400" onclick="closeModal()">×</span>
+            <img class="max-w-full max-h-[90vh] mx-auto rounded-lg border-2 border-white shadow-2xl" id="modalImg" alt="Zoomed Image" src="https://691ff417194be2fecf05306f--webpages-project.netlify.app/gallery_item_2.jpg">
+        </div>
+    </div>
+
+    <script>
+        // Function to show the selected content section and update button styles
+        function showContent(targetId, button) {
+            document.querySelectorAll('.page-content').forEach(section => section.classList.remove('active'));
+            document.querySelectorAll('#nav-buttons .btn-nav').forEach(btn => btn.classList.remove('active-btn'));
+            
+            const targetSection = document.getElementById(targetId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                // Scroll the content to the top when switching sections
+                targetSection.scrollTop = 0;
+            }
+            
+            if (button) button.classList.add('active-btn');
+        }
+        
+        // Initial setup: show the Autobiography section on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const initialButton = document.querySelector('[data-target="autobiography"]');
+            if (initialButton) showContent('autobiography', initialButton);
+        });
+
+        // Modal functionality for the gallery
+        const modal = document.getElementById("imageModal");
+        const modalImg = document.getElementById("modalImg");
+        
+        function openModal(imageElement) {
+            modal.classList.remove('hidden');
+            // Use the image source directly for the modal
+            modalImg.src = imageElement.src;
+            document.body.classList.add('overflow-hidden');
+        }
+        
+        function closeModal() {
+            modal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+        
+        // Close modal on Escape key press
+        document.addEventListener('keydown', (event) => {
+            if (event.key === "Escape" && !modal.classList.contains('hidden')) closeModal();
+        });
+    </script>
+
+
+</body></html>
